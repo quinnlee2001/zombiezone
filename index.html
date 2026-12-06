@@ -48,8 +48,9 @@ header::after{content:"";position:absolute;z-index:-2;left:50%;bottom:0;width:14
   background:#2b2e34;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)}
 header::before{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:4px;height:30%;transform:translateX(-50%);
   background:repeating-linear-gradient(180deg,var(--lane) 0 16px,transparent 16px 30px)}
-.hub{position:absolute;top:.8rem;left:.8rem;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem 0 .7rem;background:#1c4f9c;color:#fff;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 2px #1c4f9c,0 4px 10px rgba(0,0,0,.4);font-family:"Black Han Sans",sans-serif;font-size:1rem;text-decoration:none;letter-spacing:.02em}
-.hub:hover,.hub:focus-visible{background:#2563bd}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--paper);background:rgba(0,0,0,.35)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--asphalt);background:var(--lane)}
 .warnsign{display:inline-block;margin:0 0 1rem;padding:.25rem 1rem;background:var(--lane);color:#111;border:3px solid #111;outline:3px solid var(--lane);font-family:"Black Han Sans",sans-serif;font-size:1.05rem;letter-spacing:.08em}
 h1{margin:0}
 h1 img{display:block;width:min(92%,34rem);height:auto;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
@@ -193,8 +194,8 @@ h3.sub{margin:2rem 0 .7rem;font-size:1.35rem;color:var(--lane)}
 .enter .play{font-size:1.25rem;padding:.5rem 1.6rem}
 .enter .play small{display:inline;font-size:.8rem}
 footer{text-align:center;color:#6f7782;font-size:.82rem;padding:0 1rem 3rem}
-footer a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;color:var(--dim);font-size:.92rem;text-underline-offset:.2em}
-footer a:hover{color:var(--lane)}
+footer .hubline{margin:0}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--lane)}
 </style>
 </head>
 <body>
@@ -211,7 +212,7 @@ footer a:hover{color:var(--lane)}
 </div>
 
 <header>
-  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 21V9a5 5 0 0 1 10 0v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 13.5 18 19l4.5-5.5z" fill="currentColor"/></svg>다른 이야기 보기</a>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
   <p class="warnsign">전방 좀비 출몰 구간</p>
   <h1><img src="images/title.webp" alt="전방에 좀비 출몰 구간입니다" width="987" height="554"></h1>
   <p class="one">남쪽은 안전하다고 했습니다. 라디오가요.</p>
@@ -536,8 +537,8 @@ footer a:hover{color:var(--lane)}
 </main>
 
 <footer>
-  <p><a href="https://quinnlee2001.github.io/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 21V9a5 5 0 0 1 10 0v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 13.5 18 19l4.5-5.5z" fill="currentColor"/></svg>회차로: 다른 이야기 보기</a></p>
   <p>등장인물은 전원 성인입니다. 이 사이트는 가상의 이야기를 소개합니다.</p>
+  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
 </footer>
 
 <script>
