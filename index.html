@@ -44,7 +44,7 @@ p{margin:0 0 1rem}
 /* 머리 */
 header{position:relative;text-align:center;padding:3.2rem 1rem 0;overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#2f3e5c 0%,#9a6a6e 42%,#f0a560 62%,#f6c27a 70%,var(--asphalt) 70.2%)}
-header::after{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:140%;height:30%;transform:translateX(-50%);
+header::after{content:"";position:absolute;z-index:-2;left:50%;bottom:0;width:140%;height:30%;transform:translateX(-50%);
   background:#2b2e34;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)}
 header::before{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:4px;height:30%;transform:translateX(-50%);
   background:repeating-linear-gradient(180deg,var(--lane) 0 16px,transparent 16px 30px)}
@@ -97,6 +97,7 @@ h3.sub{margin:2rem 0 .7rem;font-size:1.35rem;color:var(--lane)}
 .life b{color:var(--lane)}
 .cmds{display:grid;grid-template-columns:repeat(2,1fr);gap:.1rem 1.2rem;margin-top:.3rem;font-size:.93rem}
 .cmds code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--navit);margin-right:.35rem}
+.cmds>span{display:flex;gap:.45rem}.cmds code{flex:none;margin-right:0}
 @media (max-width:640px){.cmds{grid-template-columns:1fr}}
 
 /* 길 끝의 소문 */
@@ -182,6 +183,7 @@ h3.sub{margin:2rem 0 .7rem;font-size:1.35rem;color:var(--lane)}
 @media (max-width:640px){.numbers{grid-template-columns:1fr}.stat dl{grid-template-columns:1fr;row-gap:0}.stat dd{margin-bottom:.35rem}}
 .screen{margin:1.2rem 0 .4rem;background:var(--navi);border:8px solid #050608;border-radius:16px;padding:1rem 1.1rem;color:#cfe9f6;overflow-x:auto}
 .screen pre{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+@media (max-width:480px){.screen{padding:.8rem .75rem;border-width:6px}.screen pre{font-size:.74rem}}
 .cap{color:var(--dim);font-size:.85rem}
 
 /* 끝 */
