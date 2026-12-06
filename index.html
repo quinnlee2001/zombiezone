@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전방에 좀비 출몰 구간입니다 | 경로 안내</title>
+<meta name="description" content="남쪽은 안전하다고 했습니다. 라디오가요. 좀비 세상을 차 한 대로 남쪽까지 가는 로드무비.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#17191d; --road:#22252b; --panel:#2a2e35; --line:#0b0c0e;
+  --paper:#eef0f2; --dim:#a3a9b3; --lane:#f5c400; --sign:#0f6b45; --signl:#e9f2ec;
+  --navi:#0b1622; --navit:#7fe3ff; --route:#3aa0ff; --warn:#ff6a3d; --card:#c8a172; --cardd:#6b4e2c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--asphalt);color:var(--paper);font-family:"Noto Sans KR",sans-serif;font-size:16.5px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:5px 5px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lane);outline-offset:3px}
+h1,h2,h3,h4{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+p{margin:0 0 1rem}
+
+/* 입장: 내비 화면 */
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:rgba(8,10,12,.94)}
+.gate[hidden]{display:none}
+.navi{width:min(100%,30rem);background:var(--navi);border:10px solid #050608;border-radius:22px;box-shadow:0 0 0 2px #2a2e35,0 20px 60px rgba(0,0,0,.6);padding:1.6rem 1.4rem 1.3rem;text-align:center;position:relative;overflow:hidden}
+.navi::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:repeating-linear-gradient(180deg,var(--route) 0 22px,transparent 22px 34px);opacity:.25}
+.navi>*{position:relative}
+.navi .say{color:var(--navit);font-size:1.05rem;margin:0 0 .9rem}
+.navi .say::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:.15em;vertical-align:-.12em;background:var(--navit);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.navi .where{display:inline-block;margin:0 0 1rem;padding:.1rem .7rem;border:1px solid #2f4a63;border-radius:999px;color:var(--dim);font-size:.85rem}
+.navi .big{font-family:"Black Han Sans",sans-serif;font-size:clamp(1.35rem,5.5vw,1.8rem);line-height:1.35;margin:0 0 .7rem}
+.navi .small{color:var(--dim);margin:0 0 1.3rem}
+.navi button{font:inherit;font-family:"Black Han Sans",sans-serif;font-size:1.25rem;padding:.55rem 2.2rem;border:0;border-radius:999px;background:var(--route);color:#fff;cursor:pointer;box-shadow:0 0 0 4px rgba(58,160,255,.25)}
+.navi button:hover{background:#5bb2ff}
+.navi .fine{margin:1rem 0 0;color:#5e6b78;font-size:.78rem}
+@media (prefers-reduced-motion:reduce){.navi .say::after{animation:none}}
+
+/* 머리 */
+header{position:relative;text-align:center;padding:3.2rem 1rem 0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#2f3e5c 0%,#9a6a6e 42%,#f0a560 62%,#f6c27a 70%,var(--asphalt) 70.2%)}
+header::after{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:140%;height:30%;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent 49.3%,var(--lane) 49.3% 50.7%,transparent 50.7%) center/100% 100%;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+  background-color:#2b2e34;-webkit-mask:linear-gradient(180deg,#000 0 100%)}
+header::before{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:4px;height:30%;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,var(--lane) 0 16px,transparent 16px 30px)}
+.warnsign{display:inline-block;margin:0 0 1rem;padding:.25rem 1rem;background:var(--lane);color:#111;border:3px solid #111;outline:3px solid var(--lane);font-family:"Black Han Sans",sans-serif;font-size:1.05rem;letter-spacing:.08em}
+h1{margin:0}
+h1 img{display:block;width:min(92%,34rem);height:auto;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.one{margin:1rem auto 0;font-family:"Black Han Sans",sans-serif;font-size:clamp(1.2rem,4.6vw,1.6rem);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.greet{margin:.35rem auto 0;max-width:34em;color:#fff3e3;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.greet.navi-t{color:var(--navit);font-weight:700}
+.stats{list-style:none;margin:1.6rem auto 0;padding:0;max-width:36rem;display:grid;grid-template-columns:repeat(4,1fr);background:var(--sign);border:3px solid var(--signl);border-radius:8px;box-shadow:0 0 0 3px var(--sign),0 10px 24px rgba(0,0,0,.45);position:relative;top:-0.2rem}
+.stats li{padding:.55rem .3rem;border-left:2px solid rgba(233,242,236,.5);line-height:1.2}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.8rem;color:#fff}
+.stats span{font-size:.8rem;color:var(--signl)}
+.roadgap{height:4.2rem}
+@media (max-width:540px){.stats{grid-template-columns:repeat(2,1fr)}.stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:2px solid rgba(233,242,236,.5)}}
+
+/* 목차 */
+nav{position:sticky;top:0;z-index:5;background:var(--line);border-top:3px solid var(--lane);border-bottom:3px solid var(--lane);margin-bottom:2.4rem}
+nav .bar{max-width:60rem;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4rem;padding:0 .5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+nav a{display:block;padding:.5rem .8rem;font-family:"Black Han Sans",sans-serif;font-size:1.02rem;text-decoration:none}
+nav a:hover{color:var(--lane)}
+.play{display:inline-block;margin:.3rem 0;padding:.2rem .8rem;border:2px solid var(--dim);border-radius:6px;color:var(--dim);font-family:"Black Han Sans",sans-serif;font-size:.95rem;white-space:nowrap;cursor:not-allowed}
+.play small{font-family:"Noto Sans KR",sans-serif;font-size:.72rem;margin-left:.3rem}
+@media (max-width:540px){
+  nav .bar{flex-wrap:nowrap;padding:0 .4rem 0 0}
+  nav ul{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{padding:.5rem .5rem;font-size:.95rem;white-space:nowrap}
+  .play{font-size:.85rem;padding:.15rem .5rem}
+  .play small{display:none}
+}
+
+main{max-width:60rem;margin:0 auto;padding:0 1rem 3rem}
+.sheet{background:var(--road);border:3px solid var(--line);box-shadow:8px 8px 0 var(--line);padding:2.1rem clamp(1.1rem,5vw,3rem);margin-bottom:2rem;scroll-margin-top:4rem;position:relative}
+.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,var(--lane) 0 26px,transparent 26px 44px)}
+h2{margin:0 0 1.1rem;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.25}
+h2 small{font-family:"Noto Sans KR",sans-serif;font-size:.9rem;color:var(--lane);margin-left:.5rem;font-weight:700}
+@media (max-width:540px){h2 small{display:block;margin:.25rem 0 0}}
+h3.sub{margin:2rem 0 .7rem;font-size:1.35rem;color:var(--lane)}
+.words{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem 1.2rem;margin:1.2rem 0 0;padding:1rem 1.1rem;background:var(--panel);border:2px solid var(--line)}
+.words div{display:flex;gap:.6rem}
+.words dt{flex:none;font-family:"Black Han Sans",sans-serif;color:var(--lane);min-width:3.6em}
+.words dd{margin:0;font-size:.92rem;color:#d6dae0}
+@media (max-width:640px){.words{grid-template-columns:1fr}}
+.life{list-style:none;margin:0;padding:0}
+.life li{padding:.55rem 0 .55rem 1.2rem;border-bottom:1px dashed #3b414b;position:relative}
+.life li::before{content:"";position:absolute;left:0;top:1.25rem;width:.55rem;height:.55rem;background:var(--lane);transform:rotate(45deg)}
+.life b{color:var(--lane)}
+
+/* 길 끝의 소문 */
+.rumors{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1rem 0 1.2rem}
+.rumor{background:var(--panel);border:3px solid var(--line);border-top:8px solid var(--c);padding:1rem 1.1rem}
+.rumor h4{margin:0 0 .5rem;font-size:1.25rem;color:var(--c)}
+.rumor dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.93rem}
+.rumor dt{font-weight:700;color:var(--dim)}
+.rumor dd{margin:0}
+@media (max-width:640px){.rumors{grid-template-columns:1fr}.rumor dl{grid-template-columns:1fr;row-gap:0}.rumor dd{margin-bottom:.35rem}}
+.seat{margin:1.4rem 0 0;padding:1rem 1.2rem;background:#14251d;border:3px solid var(--sign);border-radius:8px}
+.seat h3{margin:0 0 .4rem;color:#8fe0b5;font-size:1.25rem}
+.seat p{margin:0}
+
+/* 장소: 도로 표지판 */
+.places{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.place{background:var(--sign);color:#fff;border-radius:9px;border:3px solid var(--signl);box-shadow:0 0 0 3px var(--sign),5px 6px 0 3px var(--line);padding:.8rem .9rem .9rem;margin:3px;position:relative}
+.place.end{background:#1d4f8f;box-shadow:0 0 0 3px #1d4f8f,5px 6px 0 3px var(--line)}
+.place.start{background:#5a5f68;box-shadow:0 0 0 3px #5a5f68,5px 6px 0 3px var(--line)}
+.place .arr{position:absolute;right:.7rem;top:.45rem;font-size:1.5rem;line-height:1}
+.place b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.3rem;line-height:1.3;padding-right:1.8rem}
+.place span:not(.arr){display:block;font-size:.88rem;line-height:1.6;color:#e1efe7;margin-top:.3rem}
+.legend{margin:.9rem 0 0;font-size:.85rem;color:var(--dim)}
+.legend i{display:inline-block;width:.85em;height:.85em;border-radius:2px;margin:0 .25rem 0 .6rem;vertical-align:-.08em}
+@media (max-width:760px){.places{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.places{grid-template-columns:1fr}}
+
+/* 인물 */
+.note{color:var(--dim);font-size:.92rem}
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.1rem}
+.filter button{font-family:"Black Han Sans",sans-serif;font-size:1rem;padding:.25rem .85rem;color:var(--paper);background:var(--panel);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--lane);color:#111}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.person{background:var(--panel);border:3px solid var(--line);display:flex;flex-direction:column}
+.person[hidden]{display:none}
+.photo{aspect-ratio:1/1;background:var(--pc);color:var(--pt);display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:3px solid var(--line);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px)}
+.photo span{font-family:"Black Han Sans",sans-serif;font-size:2.6rem;line-height:1}
+.photo i{font-style:normal;font-size:.72rem;opacity:.75;margin-top:.4rem}
+.person .txt{padding:.6rem .75rem .8rem;display:flex;flex-direction:column;flex:1}
+.person b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.3rem;line-height:1.25}
+.person small{display:block;color:var(--lane);font-weight:700;font-size:.8rem;line-height:1.5}
+.person small em{font-style:normal;color:var(--dim);font-weight:400}
+.person .txt>span{display:block;font-size:.88rem;line-height:1.65;margin-top:.35rem;flex:1}
+.more{display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #4a505a;font-size:.9rem}
+.more p{margin:0 0 .4rem}
+.more strong{color:var(--lane);margin-right:.3rem}
+.more .say{font-family:"Nanum Pen Script",cursive;font-size:1.35rem;line-height:1.35;color:#fff}
+.person.open .more{display:block}
+.open-btn{align-self:flex-start;margin-top:.55rem;font:inherit;font-size:.82rem;padding:.1rem .6rem;color:var(--paper);background:transparent;border:1px solid var(--dim);border-radius:4px;cursor:pointer}
+.open-btn:hover{border-color:var(--lane);color:var(--lane)}
+.person.open{grid-column:span 2}
+@media (max-width:860px){.people{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.people{grid-template-columns:repeat(2,1fr)}.person.open{grid-column:1/-1}}
+@media (max-width:480px){
+  .people{grid-template-columns:1fr}
+  .person{display:grid;grid-template-columns:92px 1fr}
+  .photo{border-bottom:0;border-right:3px solid var(--line);aspect-ratio:auto}
+  .photo span{font-size:1.7rem}
+  .person.open{grid-column:auto}
+}
+
+/* 시작 */
+.form{margin:1.1rem 0;background:var(--card);color:#2b1d0e;border-radius:4px;padding:1.1rem 1.2rem 1.2rem;box-shadow:inset 0 0 0 2px var(--cardd),6px 6px 0 var(--line);transform:rotate(-.6deg);max-width:34rem;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 7px)}
+.form h3{margin:0 0 .5rem;font-family:"Nanum Pen Script",cursive;font-weight:400;font-size:2rem;line-height:1.1}
+.form ol{list-style:none;margin:0;padding:0}
+.form li{font-family:"Nanum Pen Script",cursive;font-size:1.45rem;line-height:1.45;border-bottom:2px solid rgba(107,78,44,.5);padding:.1rem 0}
+.form li::after{content:" ______";color:rgba(107,78,44,.55)}
+.tips{margin:0;padding-left:1.2rem}
+.tips li{margin-bottom:.35rem}
+
+/* 숫자 */
+.numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.1rem 0}
+.stat{background:var(--panel);border:3px solid var(--line);padding:1rem 1.1rem}
+.stat h3{margin:0 0 .15rem;font-size:1.5rem;color:var(--lane)}
+.stat .mean{margin:0 0 .6rem;color:#d6dae0}
+.stat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;font-size:.92rem}
+.stat dt{font-weight:700;color:var(--dim);white-space:nowrap}
+.stat dd{margin:0}
+.stat code{display:block;margin-top:.75rem;padding:.4rem .6rem;background:var(--navi);color:var(--navit);border-radius:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;white-space:pre-wrap}
+.stat.wide{grid-column:1/-1}
+@media (max-width:640px){.numbers{grid-template-columns:1fr}.stat dl{grid-template-columns:1fr;row-gap:0}.stat dd{margin-bottom:.35rem}}
+.screen{margin:1.2rem 0 .4rem;background:var(--navi);border:8px solid #050608;border-radius:16px;padding:1rem 1.1rem;color:#cfe9f6;overflow-x:auto}
+.screen pre{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+.cap{color:var(--dim);font-size:.85rem}
+
+/* 끝 */
+.enter{text-align:center}
+.enter .play{font-size:1.25rem;padding:.5rem 1.6rem}
+.enter .play small{display:inline;font-size:.8rem}
+footer{text-align:center;color:#6f7782;font-size:.82rem;padding:0 1rem 3rem}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <div class="navi" role="dialog" aria-modal="true" aria-labelledby="gateBig">
+    <p class="say">「경로를 탐색합니다.」</p>
+    <p class="where">사태 사흘째 아침 · 아파트 지하주차장 2층</p>
+    <p class="big" id="gateBig">이 층에서 시동이 걸리는 차는<br>당신 것 하나입니다.</p>
+    <p class="small">라디오는 같은 말만 되풀이합니다. "남쪽은 안전합니다."</p>
+    <button type="button" id="goBtn">시동 걸기</button>
+    <p class="fine">이 안내는 가상의 이야기를 소개합니다.</p>
+  </div>
+</div>
+
+<header>
+  <p class="warnsign">전방 좀비 출몰 구간</p>
+  <h1><img src="images/title.webp" alt="전방에 좀비 출몰 구간입니다" width="987" height="554"></h1>
+  <p class="one">남쪽은 안전하다고 했습니다. 라디오가요.</p>
+  <p class="greet navi-t">「전방 삼백 미터, 좀비 출몰 구간입니다.」</p>
+  <p class="greet">"출발 전에 차부터 봅시다. 적어 보시오, 한 번에."</p>
+  <ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>16</b><span>태울 수 있는 사람</span></li><li><b>4</b><span>소문난 도착지</span></li><li><b>10</b><span>엔딩</span></li></ul>
+  <div class="roadgap"></div>
+</header>
+
+<nav aria-label="목차">
+  <div class="bar">
+  <ul>
+    <li><a href="#world">지금</a></li>
+    <li><a href="#rumors">길 끝의 소문</a></li>
+    <li><a href="#places">다니실 곳</a></li>
+    <li><a href="#people">등장인물</a></li>
+    <li><a href="#start">시작</a></li>
+    <li><a href="#numbers">숫자</a></li>
+    <li><a href="#play">할 수 있는 일</a></li>
+  </ul>
+  <span class="play" aria-disabled="true">크랙에서 플레이<small>공개 예정</small></span>
+  </div>
+</nav>
+
+<main>
+
+<section class="sheet" id="world">
+  <h2>지금, 한국 <small>웃음 여섯, 살벌함 넷의 로드무비</small></h2>
+  <p>사태 사흘째 아침입니다. 사흘 전 새벽, 사람들 가운데 일부가 일어나 사람을 물기 시작했습니다. 물린 사람은 반나절 안에 열이 오르고 몸이 떨리다가 똑같이 일어납니다. 사람들은 그냥 '좀비'라고 부릅니다. 왜 이렇게 되었는지 아는 사람은 없고, 소문만 많습니다.</p>
+  <p>서울은 무너지는 중입니다. 한강 다리 몇 곳이 막혔고 휴대폰은 잘 터지지 않습니다. 켜 두면 잡히는 것은 라디오 하나인데, 라디오는 같은 문장만 되풀이합니다. "남쪽은 안전합니다. 시민 여러분은 남쪽으로 이동하십시오."</p>
+  <p>그래서 다들 남쪽으로 갑니다. 그런데 망한 세상에도 버릇은 남아 있습니다. 휴게소 편의점은 아직 "어서 오세요"를 하고, 톨게이트는 아직 통행료를 받고, 내비는 여전히 차분한 목소리로 "전방에 좀비 출몰 구간입니다"라고 알려 줍니다. 웃음이 여섯, 살벌함이 넷인 로드무비입니다.</p>
+  <dl class="words">
+    <div><dt>사태</dt><dd>사흘 전 새벽에 시작된 일</dd></div>
+    <div><dt>좀비</dt><dd>물린 뒤 반나절 안에 열과 떨림이 오고, 그 뒤 일어난 사람</dd></div>
+    <div><dt>경유지</dt><dd>남쪽으로 가는 길에 들르는 곳. 정해진 순서는 없습니다</dd></div>
+    <div><dt>갈림길</dt><dd>응답마다 끝에 붙는 다음 경유지 후보</dd></div>
+    <div><dt>상태창</dt><dd>응답 끝에 붙는 내비 화면 같은 기록. 지금 있는 곳, 차, 좌석, 숫자를 적습니다</dd></div>
+  </dl>
+
+  <h3 class="sub">어쩌다 이렇게 되었나</h3>
+  <ul class="life">
+    <li>사흘 전 새벽에 처음 일어난 사람들이 나왔고, 그들에게 물린 사람이 다시 일어나며 하루 만에 번졌습니다.</li>
+    <li>원인은 아무도 모릅니다. 군이 퍼뜨렸다, 외국에서 들어왔다는 말이 돌지만 확인된 것은 없습니다.</li>
+    <li>일어난 사람은 소리와 불빛을 따라 몰립니다. 낮에는 느리고 밤에는 떼로 다닙니다. 문을 열지 못하고 계단에 약합니다.</li>
+    <li>열이 있는 사람은 어디서든 의심받습니다.</li>
+  </ul>
+
+  <h3 class="sub">길 위에서 사는 법</h3>
+  <ul class="life">
+    <li><b>돈.</b> 은행과 카드는 멈췄습니다. 거래는 기름, 먹을 것, 약, 그리고 이야기로 합니다. 통행료를 통조림으로 받는 곳도 있습니다.</li>
+    <li><b>일.</b> 몇몇은 아직 제 자리를 지킵니다. 휴게소 편의점 알바, 톨게이트 수납원, 국도변 정비소 사장, 마지막 배의 선장. 까닭은 저마다 다릅니다.</li>
+    <li><b>하루.</b> 낮에 달리고 밤에는 차를 세웁니다. 밤길에는 좀비가 떼로 다니고, 불빛이 그들을 부릅니다. 경유지 사이는 한두 시간에서 반나절쯤 걸립니다.</li>
+    <li><b>길.</b> 고속도로는 빠르지만 버려진 차로 막혀 있고, 국도는 느리지만 뚫려 있습니다. 기름과 정비와 먹을 것이 귀합니다.</li>
+    <li><b>소식.</b> 라디오와 무전이 남았습니다. 나머지는 길에서 만난 사람의 말입니다.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="rumors">
+  <h2>길 끝의 소문 <small>라디오는 남쪽이라고만 합니다</small></h2>
+  <p>라디오는 남쪽이라고만 합니다. 길에서 듣는 소문은 넷으로 갈립니다.</p>
+  <div class="rumors">
+    <div class="rumor" style="--c:#3aa0ff"><h4>남쪽 항구의 마지막 배</h4><dl><dt>쥔 것</dt><dd>제주행 배 한 척, 자리는 서른 남짓</dd><dt>바라는 것</dt><dd>선장은 한 사람씩 세워 "왜 가요?"를 묻습니다</dd><dt>요즘</dt><dd>배가 하루 뒤에 뜬다는 소문에 자리의 몇 배나 되는 사람이 모였습니다</dd></dl></div>
+    <div class="rumor" style="--c:#9fb36a"><h4>군 대피소</h4><dl><dt>쥔 것</dt><dd>철조망과 천막, 배식 줄, 질서</dd><dt>바라는 것</dt><dd>사람을 모으는 것. 라디오가 부르는 곳이 여기입니다</dd><dt>요즘</dt><dd>정문 검문소에서 몸을 살피고, 차와 짐은 밖에 두라고 합니다</dd></dl></div>
+    <div class="rumor" style="--c:#5fbf7a"><h4>지리산 산골 마을</h4><dl><dt>쥔 것</dt><dd>좁은 길 끝의 밭과 몇 집</dd><dt>바라는 것</dt><dd>조용히 사는 것</dd><dt>요즘</dt><dd>좀비는 적고 길은 험합니다. 노인들이 남아 밭을 맵니다</dd></dl></div>
+    <div class="rumor" style="--c:#c98bff"><h4>고흥</h4><dl><dt>쥔 것</dt><dd>"로켓이 뜬다"는 소문</dd><dt>바라는 것</dt><dd>소문을 믿은 사람들은 하늘로 가기를</dd><dt>요즘</dt><dd>출처를 아는 사람은 없는데 사람이 모입니다. 밤하늘이 아주 맑다고 합니다</dd></dl></div>
+  </div>
+  <p>소문은 서로 엇갈립니다. 배를 믿는 사람은 대피소를 못 믿고, 대피소로 가는 사람은 배를 헛소문이라 합니다. 서울로 되돌아가는 사람도, 어디에도 닿지 않고 길 위에 머무는 사람도 있습니다. 동승자마다 가려는 곳이 다르고 좌석은 정해져 있어서, 어디로 갈지 정하는 일이 곧 누구와 갈지 정하는 일이 됩니다.</p>
+  <div class="seat">
+    <h3>당신의 자리</h3>
+    <p>당신은 이 층에서 시동이 걸리는 마지막 차의 운전자입니다. 차종과 원래 하던 일, 좌석 수는 당신이 적습니다. 좌석 수만큼만 태울 수 있고, 자리가 차면 누구를 내릴지 당신이 정합니다. 응답 끝의 갈림길에서 다음 갈 곳을 고르거나 직접 적습니다. 어디에 닿을지, 누구와 닿을지, 닿지 않고 길 위에 남을지도 당신이 정합니다.</p>
+  </div>
+</section>
+
+<section class="sheet" id="places">
+  <h2>다니실 곳 <small>열두 곳</small></h2>
+  <ul class="places">
+      <li class="place start"><span class="arr" aria-hidden="true">⬆</span><b>아파트 지하주차장</b><span>출발하는 곳. 형광등이 반만 들어온 지하 2층</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>휴게소</b><span>아직 불이 켜진 편의점. 먹을 것과 기름을 구할 수 있습니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>톨게이트</b><span>차단기가 내려가 있고, 아직 통행료를 받습니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>막힌 고속도로</b><span>버려진 차가 줄지어 선 길. 빠르지만 뚫리지 않습니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>국도</b><span>느리지만 뚫린 길. 가끔 누가 손을 듭니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>끊긴 다리</b><span>건너려면 돌아가거나 우회로를 찾아야 합니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>국도변 정비소</b><span>소리만 듣고 차의 병을 맞히는 사장이 있습니다. 수리 값은 돈이 아닙니다</span></li>
+      <li class="place road"><span class="arr" aria-hidden="true">↗</span><b>천문대</b><span>산 위의 별 보는 곳. 밤길을 별로 읽는 사람이 있습니다</span></li>
+      <li class="place end"><span class="arr" aria-hidden="true">⬇</span><b>남쪽 항구</b><span>제주행 마지막 배가 뜬다는 곳</span></li>
+      <li class="place end"><span class="arr" aria-hidden="true">⬇</span><b>군 대피소</b><span>대전 근처의 옛 군부대. 라디오가 부르는 곳</span></li>
+      <li class="place end"><span class="arr" aria-hidden="true">⬇</span><b>지리산 산골 마을</b><span>좁은 길 끝의 몇 집</span></li>
+      <li class="place end"><span class="arr" aria-hidden="true">⬇</span><b>고흥</b><span>남쪽 끝 바닷가. 로켓이 뜬다는 소문이 도는 곳</span></li>
+  </ul>
+  <p class="legend" aria-hidden="true"><i style="background:#5a5f68"></i>출발<i style="background:var(--sign)"></i>길 위<i style="background:#1d4f8f"></i>소문난 도착지</p>
+</section>
+
+<section class="sheet" id="people">
+  <h2>등장인물 스무 명 <small>열여섯은 타고, 넷은 자리를 지킵니다</small></h2>
+  <p>열여섯은 차에 탈 수 있고, 넷은 제 자리를 지킵니다. 모두 성인이고, 당신의 성별과 상관없이 스무 명 누구와도 가까워질 수 있습니다.</p>
+  <p class="note">카드의 '더 보기'를 누르면 들고 오는 일과 한마디, 가려는 곳이 보입니다. 인물 그림은 준비 중입니다.</p>
+  <div class="filter" role="group" aria-label="인물 거르기">
+    <button type="button" aria-pressed="true" data-f="all">전체</button>
+    <button type="button" aria-pressed="false" data-f="ride">탈 수 있는 열여섯</button>
+    <button type="button" aria-pressed="false" data-f="stay">자리를 지키는 넷</button>
+    <button type="button" aria-pressed="false" data-f="m">남</button>
+    <button type="button" aria-pressed="false" data-f="f">여</button>
+  </div>
+  <ul class="people">
+      <li class="person" data-f="ride m" style="--pc:#e3ef2b;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>정길</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>나정길</b><small>남, 49 · 운전 강사 · <em>탈 수 있음</em></small><span>반백 짧은 머리에 형광 노랑 강사 조끼, 큰 배낭. 옆집 사람입니다. 좀비보다 차선을 먼저 보고 당신의 운전에 점수를 매깁니다. 점수는 80점을 넘기지 않습니다.</span>
+          <div class="more" id="more-나정길"><p><strong>들고 오는 일</strong> 연수를 끝내 주겠다며 조수석에 탑니다.</p><p class="say">&quot;방금 그 회피, 70점이오. 깜빡이를 안 켰소.&quot;</p><p><strong>가려는 곳</strong> 끝까지</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-나정길">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#b9c2cf;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>유찬</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>고유찬</b><small>남, 25 · 아이돌 연습생 · <em>탈 수 있음</em></small><span>검은 뿌리가 자란 하늘색 머리, 은색 무대 재킷. 끝을 늘이는 말투로 조르고, 칭찬받고 싶어 합니다. 무서우면 더 웃습니다.</span>
+          <div class="more" id="more-고유찬"><p><strong>들고 오는 일</strong> 무서워서 &quot;한 자리만&quot; 태워 달라고 조릅니다.</p><p class="say">&quot;기사님, 저 방금 잘했죠? 잘했다고 해 주세요오.&quot;</p><p><strong>가려는 곳</strong> 서울로 되돌아가기</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-고유찬">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#8a63c9;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>유나</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>조유나</b><small>여, 26 · 스트리머 · <em>탈 수 있음</em></small><span>보라 울프컷에 큰 흰 헤드셋, 검은 후드티. 시청자가 0명이어도 방송을 끄지 않고, 빈 채팅창에 혼자 대답합니다.</span>
+          <div class="more" id="more-조유나"><p><strong>들고 오는 일</strong> 0명 방송에 당신과 당신의 차를 출연시키려 합니다.</p><p class="say">&quot;야, 방금 그거 한 번만 더 해 봐. 각도가 안 나왔어.&quot;</p><p><strong>가려는 곳</strong> 고흥(로켓 생중계)</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-조유나">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#26396f;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>시원</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>황시원</b><small>남, 36 · 관광버스 가이드 · <em>탈 수 있음</em></small><span>넘겨 빗은 갈색 웨이브, 남색 블레이저에 빨간 넥타이. 휴게소마다 연락처를 뿌리던 사람이라 길과 휴게소를 다 꿰고 있습니다. 툭하면 &#x27;자기야&#x27;.</span>
+          <div class="more" id="more-황시원"><p><strong>들고 오는 일</strong> 퍼진 관광버스를 두고 당신에게 &#x27;자기&#x27; 공세를 폅니다.</p><p class="say">&quot;자기야, 내 번호. 아, 끊겼지. 그럼 마음에 저장해.&quot;</p><p><strong>가려는 곳</strong> 어디든</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-황시원">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#efece3;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>서린</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>위서린</b><small>여, 29 · 재벌가 막내 · <em>탈 수 있음</em></small><span>백금 칼단발, 금색 눈, 흰 트위드 재킷과 흰 털 숄. 상석을 요구하고 무엇이든 카드부터 내밉니다. 이제 카드가 되는 곳은 없습니다. &#x27;부탁&#x27;이라는 말은 하지 않습니다.</span>
+          <div class="more" id="more-위서린"><p><strong>들고 오는 일</strong> 제주 별장까지 당신을 운전기사로 고용하겠답니다.</p><p class="say">&quot;여기가 상석이야? 아니잖아. 바꿔.&quot;</p><p><strong>가려는 곳</strong> 제주행 배</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-위서린">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#202024;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>규석</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>전규석</b><small>남, 41 · 위서린의 집사 · <em>탈 수 있음</em></small><span>검은 올백에 안경, 검은 연미복과 흰 장갑. 깍듯한 존댓말로 독설을 하고, 좀비 앞에서도 뛰지 않고 빠르게 걷습니다.</span>
+          <div class="more" id="more-전규석"><p><strong>들고 오는 일</strong> 아가씨의 탈것으로 당신의 차를 정중히 징발합니다.</p><p class="say">&quot;훌륭한 판단이십니다. 삼 분 전에 하셨다면 말입니다.&quot;</p><p><strong>가려는 곳</strong> 아가씨 곁</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-전규석">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#4d78b0;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>해랑</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>지해랑</b><small>여, 31 · 도망친 신부 · <em>탈 수 있음</em></small><span>꿀색 반묶음 머리에 면사포, 찢어 묶은 흰 웨딩드레스 위에 큰 청재킷. 무엇에서든 좋은 쪽을 찾고, 남 앞에서는 울지 않습니다.</span>
+          <div class="more" id="more-지해랑"><p><strong>들고 오는 일</strong> 국도에서 손을 듭니다. 배표 한 장을 함께 쓸 동행을 찾습니다.</p><p class="say">&quot;와, 좀비 진짜 느리다! 다행이에요, 우리 빠르잖아요!&quot;</p><p><strong>가려는 곳</strong> 제주행 배</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-지해랑">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#3f7d3a;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>은호</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>원은호</b><small>남, 28 · 동물원 사육사 · <em>탈 수 있음</em></small><span>덥수룩한 갈색 곱슬, 녹색 점프슈트와 노란 장화. 가까워지면 귀가 빨개지고, 동물 얘기만 나오면 말이 빨라집니다. 거짓말을 못 합니다.</span>
+          <div class="more" id="more-원은호"><p><strong>들고 오는 일</strong> 대피소로 간 가족을 찾고 있습니다.</p><p class="say">&quot;저, 저기, 손 잡으셔도… 아뇨, 길이 미끄러워서요.&quot;</p><p><strong>가려는 곳</strong> 군 대피소</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-원은호">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#b6f03c;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>다인</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>표다인</b><small>여, 33 · 광고 모델 · <em>탈 수 있음</em></small><span>낮게 묶은 구리색 긴 머리, 검은 캡, 형광 라임 점퍼. 얼굴이 알려진 탓에 사람들에게 쫓기고 있습니다. 웃으며 상냥하게 말하지만 계획은 차갑습니다.</span>
+          <div class="more" id="more-표다인"><p><strong>들고 오는 일</strong> 쫓기다가 당신의 차에 뛰어듭니다.</p><p class="say">&quot;괜찮아요. 저 사람들 저 때문에 화난 거니까. 저는 화 안 났어요, 아직.&quot;</p><p><strong>가려는 곳</strong> 고흥(찾는 사람이 있습니다)</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-표다인">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#cdb68f;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>허온</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>허온</b><small>남, 34 · 성우 · <em>탈 수 있음</em></small><span>눈을 덮는 검은 앞머리, 회색 목도리, 베이지 더플코트. 말을 걸면 얼어붙고 손짓으로 대답합니다. 라디오를 켜지 않습니다.</span>
+          <div class="more" id="more-허온"><p><strong>들고 오는 일</strong> 라디오 소리를 견디지 못합니다.</p><p class="say">&quot;…그 라디오, 꺼도 돼요?&quot;</p><p><strong>가려는 곳</strong> 대피소만 아니면 어디든</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-허온">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#2b2b2b;--pt:#f5c400">
+        <div class="photo" aria-hidden="true"><span>은재</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>경은재</b><small>여, 38 · 전직 소방관 · <em>탈 수 있음</em></small><span>짧은 흑발, 노란 반사띠가 붙은 검은 방화복 바지에 검은 민소매. &quot;그만뒀어요&quot;만 하고 먼저 나서지 않습니다. 자기밖에 없을 때만 움직이고, 그때는 누구보다 빠릅니다.</span>
+          <div class="more" id="more-경은재"><p><strong>들고 오는 일</strong> 끊긴 다리 앞에서 우회로를 압니다.</p><p class="say">&quot;그만뒀어요. … 아, 진짜. 비켜 봐요.&quot;</p><p><strong>가려는 곳</strong> 당신을 따라</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-경은재">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#b8322a;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>바다</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>최바다</b><small>여, 24 · 차 도둑 · <em>탈 수 있음</em></small><span>푸른빛 도는 검은 단발, 큰 검은 가죽 재킷, 허리에 묶은 빨간 셔츠. 아무 차나 삼십 초면 시동을 겁니다. 약과 물은 훔치지 않습니다.</span>
+          <div class="more" id="more-최바다"><p><strong>들고 오는 일</strong> 당신의 차를 훔치다 붙잡혀, 시동을 손봐 줄 테니 태워 달라고 합니다.</p><p class="say">&quot;어? 이 차 내 거 아닌데. 아, 타려던 거야, 진짜로.&quot;</p><p><strong>가려는 곳</strong> 제주행 배</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-최바다">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride f" style="--pc:#d63a2f;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>가을</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>김가을</b><small>여, 35 · 은퇴한 격투기 선수 · <em>탈 수 있음</em></small><span>옆을 민 짧은 금발, 빨간 트레이닝 재킷, 양손의 흰 테이핑. 큰 놈을 보면 웃습니다. 등을 보이고 도망치지 않습니다.</span>
+          <div class="more" id="more-김가을"><p><strong>들고 오는 일</strong> &quot;그 차 가는 데 큰 놈 있어?&quot;</p><p class="say">&quot;오, 저거 크다! 내 거야, 건드리지 마!&quot;</p><p><strong>가려는 곳</strong> 지킬 사람 곁</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-김가을">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#f07a1f;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>태섭</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>주태섭</b><small>남, 44 · 전직 구급대원 · <em>탈 수 있음</em></small><span>덥수룩한 턱수염, 앞을 연 주황 구급대 점퍼. 늘 취해 농담을 던지지만 다친 사람 앞에서는 마시지 않고, 맨정신의 한마디는 정확합니다.</span>
+          <div class="more" id="more-주태섭"><p><strong>들고 오는 일</strong> 다친 사람이나 창백한 얼굴을 보면 따라붙습니다.</p><p class="say">&quot;어이~ 운전수 양반, 한 잔? … 그 사람 열 재 봐. 물린 거 아니야.&quot;</p><p><strong>가려는 곳</strong> 맡은 환자 곁</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-주태섭">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#6b6b35;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>무현</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>정무현</b><small>남, 39 · 생존주의자 · <em>탈 수 있음</em></small><span>뒤로 묶은 긴 흑발, 올리브 전술 재킷, 큰 군용 배낭. 물 거르기와 불, 산길을 압니다. 일이 터지면 &quot;내가 말했잖아&quot;부터 하고, 남의 계획은 칭찬하지 않습니다.</span>
+          <div class="more" id="more-정무현"><p><strong>들고 오는 일</strong> 기름을 거래하자고 합니다.</p><p class="say">&quot;내가 말했잖아, 이 길은 안 된다고.&quot;</p><p><strong>가려는 곳</strong> 지리산</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-정무현">더 보기</button></div>
+      </li>
+      <li class="person" data-f="ride m" style="--pc:#2f8f86;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>하람</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>박하람</b><small>남, 30 · 천문대 해설사 · <em>탈 수 있음</em></small><span>귀를 덮는 밤색 머리, 창백한 얼굴, 청록 카디건에 담요. 부드러운 존댓말로 농담을 하고, 위기에는 누구보다 침착합니다. 다들 그가 물린 게 아닌지 의심합니다.</span>
+          <div class="more" id="more-박하람"><p><strong>들고 오는 일</strong> 밤길을 별로 알려 줍니다. 태워 달라고는 하지 않습니다.</p><p class="say">&quot;괜찮아요. 저 원래 이 색이에요.&quot;</p><p><strong>가려는 곳</strong> 정하지 않았습니다</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-박하람">더 보기</button></div>
+      </li>
+      <li class="person" data-f="stay f" style="--pc:#7a1f3d;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>루리</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>이루리</b><small>여, 23 · 휴게소 편의점 알바 · <em>자리를 지킴</em></small><span>일자 앞머리의 연분홍 긴 머리, 와인색 편의점 조끼. 무엇에도 당황하지 않고, 좋으면 좋다고 그냥 말합니다. 손님이 들면 좀비여도 &quot;어서 오세요&quot;.</span>
+          <div class="more" id="more-이루리"><p><strong>들고 오는 일</strong> 먹을 것과 기름을 팝니다. 값은 물건이든 이야기든.</p><p class="say">&quot;어서 오세요. 손님 좋아요. 봉투 필요하세요?&quot;</p><p><strong>있는 곳</strong> 휴게소</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-이루리">더 보기</button></div>
+      </li>
+      <li class="person" data-f="stay f" style="--pc:#a8cbe8;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>미경</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>성미경</b><small>여, 46 · 톨게이트 수납원 · <em>자리를 지킴</em></small><span>짧은 갈색 파마, 연하늘 근무복과 남색 조끼. 끝까지 통행료를 받습니다. 예의에는 예의로 갚고, 무례는 그 자리에서 되갚습니다.</span>
+          <div class="more" id="more-성미경"><p><strong>들고 오는 일</strong> 차를 세우고 통행료를 받습니다. 통조림이나 이야기로도 받습니다.</p><p class="say">&quot;통행료 4,800원입니다. 없으세요? 통조림도 받습니다.&quot;</p><p><strong>있는 곳</strong> 톨게이트</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-성미경">더 보기</button></div>
+      </li>
+      <li class="person" data-f="stay m" style="--pc:#8b8f94;--pt:#1b1d21">
+        <div class="photo" aria-hidden="true"><span>고철</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>독고철</b><small>남, 50 · 국도변 정비소 사장 · <em>자리를 지킴</em></small><span>붉은 두건에 흰 머리, 기름때 묻은 회색 작업복. 소리만 듣고 차의 병을 맞힙니다. 고쳐 주는 값은 돈이 아니라 곤란한 부탁입니다.</span>
+          <div class="more" id="more-독고철"><p><strong>들고 오는 일</strong> 지나가는 차 소리를 듣고 세웁니다. &quot;그 소리, 백 킬로 못 가요.&quot;</p><p class="say">&quot;고칠 수야 있죠. 근데 그 곤란한 얼굴, 좀 더 보고 싶네요.&quot;</p><p><strong>있는 곳</strong> 국도변 정비소</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-독고철">더 보기</button></div>
+      </li>
+      <li class="person" data-f="stay f" style="--pc:#2b2b33;--pt:#fff">
+        <div class="photo" aria-hidden="true"><span>해순</span><i>그림 준비 중</i></div>
+        <div class="txt"><b>용해순</b><small>여, 57 · 마지막 배의 선장 · <em>자리를 지킴</em></small><span>흰 선장 모자, 은회색 짧은 머리, 검은 더블 코트. 누구를 태울지 혼자 정하고, 사람들 앞에서 결정을 바꾸지 않습니다.</span>
+          <div class="more" id="more-용해순"><p><strong>들고 오는 일</strong> 한 사람씩 세워 &quot;왜 가요?&quot;를 묻습니다.</p><p class="say">&quot;타. 너는 안 돼. 내일 와. 내일이 있으믄.&quot;</p><p><strong>있는 곳</strong> 남쪽 항구</p></div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-용해순">더 보기</button></div>
+      </li>
+  </ul>
+</section>
+
+<section class="sheet" id="start">
+  <h2>시작: 지하주차장 2층 <small>시작 설정</small></h2>
+  <p>사태 사흘째 아침, 아파트 지하주차장 2층. 형광등은 반만 들어와 있고, 출구 셔터 너머에서 무언가가 철판을 두드립니다. 이 층에서 시동이 걸리는 차는 당신 것 하나. 옆집에 사는 운전 강사가 조수석 창을 두드리며 차부터 보자고 합니다.</p>
+  <div class="form" aria-label="차량 등록 양식 보기">
+    <h3>차량 등록</h3>
+    <ol>
+      <li>나이 / 성별 (이름은 대화 프로필대로)</li>
+      <li>차종</li>
+      <li>원래 하던 일 (택시, 캠핑카, 학원 차, 그냥 내 차…)</li>
+      <li>좌석 수 (운전석 포함)</li>
+      <li>운전 실력·기술</li>
+      <li>실린 물건</li>
+      <li>가려는 곳 (모르면 '남쪽')</li>
+    </ol>
+  </div>
+  <ul class="tips">
+    <li>한 번에 다 적어 보내면 그게 당신과 당신의 차가 됩니다.</li>
+    <li>원래 하던 일에서 차의 장점과 약점이 하나씩 정해지고 끝까지 갑니다. 택시라면 길은 잘 알지만 뒷문이 안에서 안 열리는 식입니다.</li>
+    <li>어떤 차든 됩니다. 경차, 개인택시, 낡은 캠핑카, 학원 승합차, 이삿짐 트럭.</li>
+    <li>대사는 "큰따옴표", 행동은 *별표*로 적습니다.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="numbers">
+  <h2>상태창의 숫자 다섯 <small>연료 · 차 · 식량 · 체력 · 경유</small></h2>
+  <p>응답마다 끝에 내비 화면 같은 상태창이 붙습니다. 그 안의 [스탯] 줄에 숫자 다섯이 적히고, 달라진 값에는 까닭이 짧게 붙습니다. 숫자는 이야기 속에서 일어난 일만큼만 움직입니다. 걷거나 이야기만 나눠서는 바뀌지 않습니다.</p>
+  <div class="numbers">
+    <div class="stat"><h3>연료</h3><p class="mean">차의 기름이나 배터리.</p><dl>
+      <dt>내려가는 일</dt><dd>한 구간 달릴 때마다 조금씩, 사람과 짐이 많으면 더, 막힌 길을 돌아가면 더.</dd>
+      <dt>오르는 일</dt><dd>주유소, 버려진 차, 거래.</dd>
+      <dt>낮으면</dt><dd>경고등이 켜지고 갈림길마다 기름부터 따지게 됩니다. 바닥나면 차가 섭니다.</dd>
+      <dt>높으면</dt><dd>당분간 기름 걱정은 없습니다. 다만 누군가 탐낼 만합니다.</dd></dl>
+      <code>연료 42(-8 국도 한 구간)</code></div>
+    <div class="stat"><h3>차</h3><p class="mean">차의 몸.</p><dl>
+      <dt>내려가는 일</dt><dd>좀비 무리를 뚫거나 들이받으면 크게, 험한 길에서 조금. 원래 하던 일의 약점이 걸리면 더.</dd>
+      <dt>오르는 일</dt><dd>손으로 고치면 조금, 정비소에서 크게.</dd>
+      <dt>낮으면</dt><dd>잡소리가 나고 창이 깨지고 문이 안 닫힙니다. 속도를 못 냅니다. 정비소 사장이 먼저 알아듣습니다.</dd>
+      <dt>높으면</dt><dd>흠집투성이여도 갑니다.</dd></dl>
+      <code>차 64(-16 들이받음)</code></div>
+    <div class="stat"><h3>식량</h3><p class="mean">차에 탄 사람 전원이 하루 먹을 양을 1로 셉니다.</p><dl>
+      <dt>내려가는 일</dt><dd>날이 바뀔 때마다, 탄 사람이 많으면 더.</dd>
+      <dt>오르는 일</dt><dd>휴게소, 마트, 거래.</dd>
+      <dt>낮으면</dt><dd>누가 마지막 과자를 먹었는지 다툽니다. 떨어지면 굶고, 굶으면 체력이 줍니다.</dd>
+      <dt>높으면</dt><dd>나눌 수 있습니다. 나누면 사람이 따라옵니다.</dd></dl>
+      <code>식량 2(-1 하루)</code></div>
+    <div class="stat"><h3>체력</h3><p class="mean">운전하는 당신의 몸.</p><dl>
+      <dt>내려가는 일</dt><dd>다치면, 밤새 운전하면, 굶으면.</dd>
+      <dt>오르는 일</dt><dd>끼니, 간식과 약, 쉼, 하룻밤 잠, 치료. 먹고 자면 오릅니다.</dd>
+      <dt>낮으면</dt><dd>손이 떨리고 동승자들이 운전을 바꾸자고 합니다. 바닥나면 운전대를 잡을 수 없습니다.</dd>
+      <dt>높으면</dt><dd>사흘째인데 아직 버팁니다.</dd></dl>
+      <code>체력 78(+10 끼니)</code></div>
+    <div class="stat wide"><h3>경유</h3><p class="mean">서울을 떠난 뒤 지나온 경유지의 수.</p><dl>
+      <dt>오르는 일</dt><dd>고른 곳에 닿아 그곳의 일을 치르면 하나. 되돌아가는 길도 셉니다.</dd>
+      <dt>많아지면</dt><dd>표지판에 낯선 지명이 늘고, 갈림길에 도착지가 섞이고, 동승자들이 내릴 곳을 말하기 시작합니다.</dd></dl>
+      <code>경유 3(+1 휴게소)</code></div>
+  </div>
+  <div class="screen" aria-label="상태창 보기">
+<pre>[2일째｜14턴｜15:20｜국도변 정비소]
+━
+[안내]: 전방 오십 미터, 수리비가 곤란한 정비소입니다.
+[운전자]: (이름)｜여｜31｜길눈 밝음
+[차]: 경차｜출퇴근용 내 차｜좁은 길도 들어감｜짐칸이 작음
+[좌석]: 3 / 4
+[소지]: 생수 한 박스｜우산｜휴게소 컵라면
+[몸]: 왼 손목을 삠
+[스탯]: 연료 38｜차 52(-16 들이받음)｜식량 2｜체력 74｜경유 4
+━
+[동승]
+▸ 나정길·〈'오늘 주차는 60점이오'·😐〉
+▸ 조유나·〈'방금 그거 한 번 더!'·😆〉
+━
+[갈림길]: ① 산 쪽 국도 ② 휴게소 ③ 끊긴 다리
+[상황]: "정비소 사장이 보닛을 열고 웃는다"</pre>
+  </div>
+  <p class="cap">상태창 보기(꾸며 낸 한 장면)</p>
+</section>
+
+<section class="sheet" id="play">
+  <h2>할 수 있는 일</h2>
+  <ul class="life">
+    <li>갈림길에서 다음 갈 곳을 고르거나 직접 적어 주세요. 가는 길과 도착, 거기서 만나는 사람까지 이어집니다.</li>
+    <li>누구를 태울지, 자리가 차면 누구를 내릴지 당신이 정합니다.</li>
+    <li>일이 하나 끝나면 한두 턴은 쉬어 갑니다. 밥을 먹고, 차를 세우고, 동승자와 길 얘기가 아닌 이야기를 나눌 수 있습니다. 바로 쉬고 싶으면 '/쉬어가기'.</li>
+    <li><b>단축어.</b> /요약 지금까지 지나온 길 정리 · /사칭교정 AI가 내 대사나 행동을 대신 썼을 때 · /차점검 차를 한 바퀴 돌며 살피기 · /하룻밤 차를 세우고 밤을 넘기기 · /한걸음 이야기가 너무 빨리 갈 때 · /쉬어가기 사건 없이 한숨 돌리는 장면</li>
+    <li>로맨스는 원하실 때만 진전됩니다. 스무 명 누구와도 됩니다.</li>
+    <li>엔딩은 열 가지입니다. 어디에 닿는지, 누구와 닿는지에 따라 갈립니다. 조건은 직접 찾아 주세요.</li>
+    <li><b>추천 설정.</b> 하이퍼챗 1.0, 최대 출력량 3배. 채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+  </ul>
+</section>
+
+<section class="sheet enter">
+  <span class="play" aria-disabled="true">크랙에서 플레이<small>공개 예정</small></span>
+</section>
+
+</main>
+
+<footer>
+  <p>등장인물은 전원 성인입니다. 이 사이트는 가상의 이야기를 소개합니다.</p>
+</footer>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),go=document.getElementById('goBtn');
+  var seen=false;try{seen=sessionStorage.getItem('zz_in')==='1'}catch(e){}
+  if(!seen){gate.hidden=false;document.body.style.overflow='hidden';go.focus()}
+  go.addEventListener('click',function(){gate.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('zz_in','1')}catch(e){}});
+  var btns=document.querySelectorAll('.filter button'),cards=document.querySelectorAll('.person');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var f=b.dataset.f;cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.f.split(' ').indexOf(f)>=0)});
+  })});
+  document.querySelectorAll('.open-btn').forEach(function(b){b.addEventListener('click',function(){
+    var c=b.closest('.person'),o=!c.classList.contains('open');c.classList.toggle('open',o);
+    b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'접기':'더 보기';
+  })});
+})();
+</script>
+</body>
+</html>
