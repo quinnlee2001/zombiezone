@@ -1,0 +1,61 @@
+/* 〈전방에 좀비 출몰 구간입니다〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-09 좀비 챗).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 고속도로 로드무비. 아스팔트 바탕, 도로 표지판의 초록과 경고 노랑, 전광판 LED 꼬리표,
+   공사 구간의 노랑·검정 사선 띠, 각진 표지판 칩, 초록 이정표 장소 탭, 휴게소 안내판 꼴의 이용 안내 머리.
+   대비: 글 #eef0f2/바탕 #141619 16:1, 흐린 글 #a5abb4/판 #262a30 6.5:1, 흰 글/표지판 초록 #0e6b3f 6.6:1,
+   연초록 #3cc07c/바탕 7.6:1, 어두운 글 #17191d/노랑 #f5c400 11:1. */
+:root{
+  --bg:#141619; --panel:#1d2024; --panel2:#262a30; --line:rgba(255,255,255,.13);
+  --text:#eef0f2; --muted:#a5abb4; --accent:#f5c400; --accent-ink:#17191d; --accent2:#3cc07c;
+  --sign:#0e6b3f; --sign-ink:#ffffff; --sign-muted:#cfe9da;
+  --hazard:repeating-linear-gradient(-45deg,#f5c400 0 10px,#17191d 10px 20px);
+  --font-head:"Black Han Sans","Noto Sans KR",sans-serif;
+  --font-label:"DotGothic16","Orbit","Noto Sans KR",monospace;
+  --label-track:.14em;
+  --radius:4px; --btn-radius:3px; --chip-radius:3px;
+  --frame:1px solid rgba(255,255,255,.16);
+  /* 아스팔트 낟알: 밝은 점과 어두운 점 두 겹 */
+  --bg-art:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.3px) 0 0/7px 7px,
+           radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px) 3px 4px/9px 9px;
+  --head-mark:"";
+}
+
+/* 머리 띠 아래와 '시동이 걸렸으면' 위아래: 공사 구간 사선 띠 */
+.topbar{border-bottom:0;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.topbar::after{content:"";display:block;height:4px;background:var(--hazard)}
+.enter{border:0;position:relative}
+.enter::before,.enter::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--hazard)}
+.enter::before{top:0}.enter::after{bottom:0}
+
+/* 절 머리 번호 앞의 작은 사선 띠 */
+.sec-head .idx{color:var(--accent2)}
+.sec-head .idx::before{content:"";display:inline-block;width:28px;height:9px;margin-right:.6rem;vertical-align:-1px;background:var(--hazard);border-radius:1px}
+
+/* 첫 화면 숫자 띠: 전광판 숫자 */
+.strip b{font-family:var(--font-label);letter-spacing:.04em}
+
+/* 거르기 칩: 각진 표지판, 고른 것은 경고 노랑 */
+.filters button{border-color:rgba(255,255,255,.22)}
+.who button,.place .who button{border-radius:var(--chip-radius)}
+
+/* 장소 탭: 초록 이정표(흰 안쪽 테), 고른 것은 노랑 */
+.ptabs button{background:var(--sign);color:var(--sign-ink);border:1px solid var(--sign);box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3px rgba(255,255,255,.75);font-weight:700}
+.ptabs button small{color:var(--sign-muted);font-weight:400;border:1px solid rgba(255,255,255,.5);border-radius:2px;padding:0 .3rem}
+.ptabs button:hover{filter:brightness(1.12)}
+.ptabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--accent-ink)}
+.ptabs button[aria-selected=true] small{color:var(--accent-ink);border-color:var(--accent-ink)}
+.place .area{color:var(--accent2)}
+
+/* 소문 상자: 위에 노랑 띠 */
+.rumor{border-top:3px solid var(--accent)}
+
+/* 이용 안내 머리: 휴게소 안내판(초록 판, 흰 안쪽 테, 노랑 번호판) */
+.manual>header{align-self:start;background:var(--sign);color:var(--sign-ink);border-radius:4px;padding:1rem 1.1rem 1.1rem;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 4px rgba(255,255,255,.75)}
+.manual>header .n{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:0 .45rem;border-radius:2px;letter-spacing:.1em}
+.manual>header h3{color:var(--sign-ink)}
+.manual>header p{color:var(--sign-muted)}
+
+/* 상태창 보기: 차 안의 내비 화면 */
+.code{background:#0b0d0f;border-color:rgba(60,192,124,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.cmd{border-radius:var(--btn-radius)}
+.ladder li{border-radius:3px}
