@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 .hero{padding:clamp(28px,5vw,64px) 0 0}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
 .eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.hero .logo{width:min(100%,560px);margin:.8rem 0 1.2rem}
+.hero .logo{width:min(100%,560px);height:auto;object-fit:contain;margin:.8rem 0 1.2rem}
 .hero .one{font-family:var(--font-head);font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.4;margin:0 0 .8rem;color:var(--text)}
 .hero .desc{color:var(--muted);margin:0 0 1.6rem;max-width:34em}
 .btns{display:flex;flex-wrap:wrap;gap:.6rem}

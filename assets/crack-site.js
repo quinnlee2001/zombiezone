@@ -1,7 +1,8 @@
 /* 크랙 작품 소개 사이트 공통 틀 (2026-12-09 백야 RE 챗이 첫 판). 고치지 않고 복사해 쓴다.
    페이지가 갖출 것: <script type="application/json" id="site-data">{"people":{키:{...}}}</script>
    인물 칸: li[data-f][data-q] > button.pcard[data-p=키], 거르기: .filters button[data-f], 검색: #psearch, 개수: #pcount
-   인물 창: dialog#pm, 장소: .ptabs button[data-place] + .place[data-place], 복사: button[data-copy] */
+   인물 창: dialog#pm, 장소: .ptabs button[data-place] + .place[data-place], 복사: button[data-copy]
+   쪽에서 부를 때 꼬리를 붙인다: assets/crack-site.css?v=만든시각, assets/crack-site.js?v=만든시각 (틀이 바뀌어도 방문자 캐시에 옛 CSS가 남아 격자가 깨지지 않게, 2026-12-09 총괄) */
 (function () {
   var D = {};
   try { D = JSON.parse(document.getElementById('site-data').textContent); } catch (e) {}
