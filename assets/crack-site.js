@@ -61,7 +61,7 @@
   function openP(k) {
     var p = P[k]; if (!p || !dlg) return; cur = k;
     /* 인물 창(2026-12-09 총괄, 〈히어로 관리국〉 벤치마크 8-5): 왼쪽 카드 원본(자르지 않음)·얽힌 사람·넘김, 오른쪽 경로·이름·직함·나이·성별·굵은 한 줄·문단·성격 칩·표.
-       people[키]: name, path, role, age, sex(선택), line(굵은 한 줄), about(문단 2~4문장, 비밀 없이, 선택), chips[], rows[[머리,내용]],
+       people[키]: name, path, role, age, sex(선택), line(굵은 한 줄), about(문단 2~4문장, 비밀 없이, 선택), chips[](칩마다 data-c="글자"가 붙어 theme.css에서 .pm .chips span[data-c^="S"]처럼 꾸밀 수 있음), rows[[머리,내용]],
        ties[[키, 관계 한 줄]](선택, 누르면 그 사람 창), bond(선택, 처음 인연 예: "🔒 경계"), card(카드 원본 경로) */
     var rows = (p.rows || []).map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('');
     var ties = (p.ties || []).filter(function (t) { return P[t[0]]; }).map(function (t) {
@@ -73,7 +73,7 @@
       '<div class="nav"><button type="button" data-step="-1">‹ 앞 사람</button><button type="button" data-step="1">다음 사람 ›</button></div></div>' +
       '<div class="txt"><div class="path">' + esc(p.path) + '</div><h3>' + esc(p.name) + '</h3><p class="ro">' + meta + '</p>' +
       '<p class="lead">' + esc(p.line) + '</p>' + (p.about ? '<p class="about">' + esc(p.about) + '</p>' : '') +
-      '<div class="chips">' + (p.chips || []).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="chips">' + (p.chips || []).map(function (c) { return '<span data-c="' + esc(c) + '">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<table>' + rows + (p.bond ? '<tr><th>처음 인연</th><td class="bond">' + esc(p.bond) + '</td></tr>' : '') + '</table></div></div>' +
       '<button type="button" class="x" aria-label="닫기">✕</button>';
     dlg.setAttribute('aria-label', p.name);
