@@ -222,6 +222,8 @@ footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding
 footer .top{display:inline-block;margin-top:.6rem;color:var(--muted)}
 
 body{text-align:justify}
+/* 좁은 화면은 양쪽 맞춤이 낱말 사이를 벌려 왼쪽 맞춤(2026-12-19 좀비·시간관리국·마왕성시댁 오독 점검에서 걸림) */
+@media (max-width:700px){body{text-align:left}}
 
 @media (max-width:960px){
   .toc{display:none}
